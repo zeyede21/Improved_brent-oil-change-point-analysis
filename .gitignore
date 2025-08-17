@@ -1,0 +1,46 @@
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.log
+
+# ---- Virtual Environment ----
+venv/
+venvimproved/
+.env/
+.venv/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Data ----
+data/raw/
+data/processed/
+data/*.csv
+data/*.xlsx
+data/*.nc
+
+# ---- Reports ----
+reports/*.docx
+reports/*.pdf
+
+# ---- IDEs ----
+.vscode/
+.idea/
+*.swp
+
+# ---- OS Files ----
+.DS_Store
+Thumbs.db
+
+# ---- Node (for React frontend) ----
+dashboard/frontend/node_modules/
+dashboard/frontend/build/
+dashboard/frontend/.cache/
+
+# ---- Python packaging ----
+*.egg-info/
+dist/
+build/

@@ -1,0 +1,20 @@
+# Core
+numpy
+pandas
+matplotlib
+seaborn
+
+# Time Series & Stats
+statsmodels
+scipy
+
+# Bayesian Modeling
+pymc3
+arviz
+
+# Dashboard Backend
+flask
+flask-cors
+
+# Utilities
+tqdm
