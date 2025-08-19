@@ -17,16 +17,32 @@ It also delivers an **interactive dashboard (Flask + React)** for stakeholders.
 - `reports/` → Interim and final reports  
 
 ---
+##API endpoints:
 
+GET /api/price
+
+GET /api/returns
+
+GET /api/change_points
+
+GET /api/model_summary
+
+GET /api/events
 ## 🚀 Setup Instructions
 1. Clone the repo:
    ```bash
    git clone https://github.com/your-username/improved_brent-oil-change-point-analysis.git
    cd brent-oil-change-point-analysis
-## 2 Create and activate a virtual environment:
-  python -m venv venv
-source venv/bin/activate   # Mac/Linux
-venv\Scripts\activate      # Windows
+
+## 2. Setup
+
+### Backend (Flask)
+```bash
+python -m venv venvimproved
+# activate the venv, then:
+pip install -r dashboard/backend/requirements.txt
+python dashboard/backend/app.py
+
 
 ## 3 Install dependencies:
 pip install -r requirements.txt
@@ -42,6 +58,7 @@ python app.py
 cd dashboard/frontend
 npm install
 npm start
+
 
 📊 Deliverables
 Bayesian Change Point Analysis (PyMC model + insights)

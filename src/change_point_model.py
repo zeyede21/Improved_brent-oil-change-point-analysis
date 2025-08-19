@@ -7,16 +7,17 @@ from typing import Tuple, Dict, Optional
 
 import numpy as np
 import pandas as pd
-import pymc3 as pm
+import pymc as pm
 import arviz as az
-import theano.tensor as tt
+import aesara.tensor as at   # since you have aesara 2.8.7
+
 
 
 # --------- Data Prep ---------
 def compute_log_returns(df: pd.DataFrame) -> pd.DataFrame:
     """Adds log_return column to a Date/Price dataframe and drops first NA."""
     out = df.copy()
-    out['log_return'] = np.log(out['price'] / out['price'].shift(1))
+    out['log_return'] = np.log(out['Price'] / out['Price'].shift(1))
     return out.dropna(subset=['log_return']).reset_index(drop=True)
 
 
@@ -71,21 +72,19 @@ def fit_single_cp_model(
 
         mu = pm.Deterministic(
             "mu",
-            tt.switch(tt.le(idx, tau), mu1, mu2)
+            at.switch(at.le(idx, tau), mu1, mu2)
         )
 
         y = pm.Normal("y", mu=mu, sigma=sigma, observed=returns_std)
 
-        step = pm.NUTS(target_accept=target_accept)
         trace = pm.sample(
-          draws=draws,
-          tune=tune,
-          step=step,
-          cores=cores,
-          random_seed=random_seed,
-          return_inferencedata=True
-    )
-
+            draws=draws,
+            tune=tune,
+            target_accept=target_accept,
+            random_seed=random_seed,
+            cores=cores,
+            return_inferencedata=True
+        )
 
     return model, trace
 
@@ -164,7 +163,7 @@ def summarize_cp_results(
 def save_cp_outputs(
     summary_df: pd.DataFrame,
     results: CPResults,
-    out_dir: str = "data/processed",
+    out_dir: str = "../data/processed",
     basename: str = "change_points_single"
 ) -> Tuple[str, str]:
     """Save CSV + JSON summaries."""
@@ -189,8 +188,8 @@ def save_cp_outputs(
 
 # --------- Convenience Runner ---------
 def run_single_cp_pipeline(
-    price_csv="data/raw/brent_oil.csv",
-    out_dir="data/processed",
+    price_csv="../data/raw/brent_oil.csv",
+    out_dir="../data/processed",
     draws=2000,
     tune=1000,
     target_accept=0.9,

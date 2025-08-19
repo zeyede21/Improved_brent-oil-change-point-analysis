@@ -9,7 +9,7 @@ statsmodels
 scipy
 
 # Bayesian Modeling
-pymc3
+pymc>=5
 arviz
 
 # Dashboard Backend
